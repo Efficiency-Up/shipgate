@@ -11,6 +11,10 @@
   <meta property="og:description"
     content="34 deterministic pre-launch checks + interactive HTML scorecard + 1-click AI auto-fix Skill for Claude Code & Cursor. 100% offline. $9 Launch Special." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://efficiency-up.github.io/shipgate/" />
+  <meta property="og:image" content="https://efficiency-up.github.io/shipgate/assets/cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2322d3ee'/><text x='16' y='23' font-family='sans-serif' font-size='20' font-weight='900' text-anchor='middle' fill='%2307090f'>S</text></svg>" />
   <style>
     :root {
       --bg: #07090f;
@@ -464,15 +468,14 @@
             <span class="badge-bad">BEFORE · SCORE 24/100 (BLOCKED)</span>
           </div>
           <div class="term-body"><span class="c-cyn">$ node bin/shipgate.mjs ./my-ai-saas --html</span>
-            ⚡ ShipGate v1.0.0 — Pre-Launch Audit (17ms)
-            <span class="c-red">[CRITICAL]</span> SEC-008 Secret exposed via NEXT_PUBLIC_OPENAI_API_KEY
-            <span class="c-red">[CRITICAL]</span> SEC-002 Hardcoded Stripe Live Key (sk_live_51De••••211)
-            <span class="c-red">[CRITICAL]</span> SEC-009 Live .env file is NOT protected by .gitignore
-            <span class="c-amb">[HIGH ]</span> VUL-008 LLM API call missing max_tokens cost cap
-            <span class="c-amb">[HIGH ]</span> VUL-006 Wide-open CORS policy allows any origin
-            <span class="c-amb">[HIGH ]</span> SEO-001 Default boilerplate &lt;title&gt; ("Vite + React")
-            <span class="c-dim">+ 17 more findings · Auto-fix prompt copied!</span>
-          </div>
+⚡ ShipGate v1.0.0 — Pre-Launch Audit (17ms)
+<span class="c-red">[CRITICAL]</span> SEC-008 Secret exposed via NEXT_PUBLIC_OPENAI_API_KEY
+<span class="c-red">[CRITICAL]</span> SEC-002 Hardcoded Stripe Live Key (sk_live_51De••••211)
+<span class="c-red">[CRITICAL]</span> SEC-009 Live .env file is NOT protected by .gitignore
+<span class="c-amb">[HIGH    ]</span> VUL-008 LLM API call missing max_tokens cost cap
+<span class="c-amb">[HIGH    ]</span> VUL-006 Wide-open CORS policy allows any origin
+<span class="c-amb">[HIGH    ]</span> SEO-001 Default boilerplate &lt;title&gt; ("Vite + React")
+<span class="c-dim">+ 17 more findings · Auto-fix prompt copied!</span></div>
         </div>
 
         <div class="term-card">
@@ -482,15 +485,14 @@
             <span class="badge-good">AFTER /shipgate · SCORE 100/100</span>
           </div>
           <div class="term-body"><span class="c-cyn">$ node bin/shipgate.mjs ./my-ai-saas --ci --min-score 90</span>
-            ⚡ ShipGate v1.0.0 — Pre-Launch Audit (6ms)
-            ──────────────────────────────────────────────
-            Score: <span class="c-grn">100/100 (Grade A+) READY TO SHIP</span>
-            Summary: 0 Critical · 0 High · 0 Medium · 0 Low
-            ──────────────────────────────────────────────
-            <span class="c-grn">✓ Zero blockers detected across all 34 checks.</span>
-            <span class="c-grn">✓ Interactive HTML scorecard updated.</span>
-            <span class="c-dim">Exit code 0 — safe to deploy to production.</span>
-          </div>
+⚡ ShipGate v1.0.0 — Pre-Launch Audit (6ms)
+──────────────────────────────────────────────
+  Score:   <span class="c-grn">100/100 (Grade A+)  READY TO SHIP</span>
+  Summary: 0 Critical · 0 High · 0 Medium · 0 Low
+──────────────────────────────────────────────
+<span class="c-grn">✓ Zero blockers detected across all 34 checks.</span>
+<span class="c-grn">✓ Interactive HTML scorecard updated.</span>
+<span class="c-dim">Exit code 0 — safe to deploy to production.</span></div>
         </div>
       </div>
     </section>
@@ -622,7 +624,7 @@
 
     <footer>
       <div>© 2026 ShipGate · Built for indie hackers &amp; vibe coders.</div>
-      <div>Questions? Replace with your email: <code>zhaoshengchi5@gmail.com</code></div>
+      <div>Questions? Reach out: <a href="mailto:zhaoshengchi5@gmail.com" style="color:var(--cyan);"><code>zhaoshengchi5@gmail.com</code></a></div>
     </footer>
   </div>
 </body>
