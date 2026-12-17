@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShipGate — Pre-Launch Security &amp; AI-Slop Gate for Vibe Coders</title>
+  <meta name="description"
+    content="Catch leaked OpenAI/Stripe keys, unbounded LLM cost bombs, open CORS, and unfinished AI slop in 300ms — before you push to production. Drop-in Skill + zero-dependency CLI for Claude Code, Cursor, Codex & Antigravity." />
+  <meta property="og:title" content="ShipGate — Stop Shipping Leaked Keys & AI Slop" />
+  <meta property="og:description"
+    content="34 deterministic pre-launch checks + interactive HTML scorecard + 1-click AI auto-fix Skill for Claude Code & Cursor. 100% offline. $9 Launch Special." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0f131f;
+      --surface-2: #151b2b;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --indigo: #6366f1;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 211, 238, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 15%, rgba(99, 102, 241, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      color: #07090f;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.14s, opacity 0.14s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
+      color: #07090f;
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 72px 0 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5.5vw, 58px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin: 0 auto 20px;
+      max-width: 820px;
+    }
+
+    h1 .grad {
+      background: linear-gradient(135deg, #f8fafc 20%, #22d3ee 65%, #818cf8 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .trust-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .terminal-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 48px 0 64px;
+    }
+
+    @media (max-width: 780px) {
+      .terminal-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .term-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .badge-bad {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.18);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+    }
+
+    .badge-good {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.18);
+      padding: 3px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+    }
+
+    .term-body {
+      padding: 18px 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+    }
+
+    .c-red {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .c-amb {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .c-grn {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .c-cyn {
+      color: #22d3ee;
+    }
+
+    .c-dim {
+      color: #64748b;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 10px;
+      text-align: center;
+    }
+
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 38px;
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .pricing-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #13192b, #0c101b);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 30px 80px rgba(34, 211, 238, 0.12);
+      text-align: center;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0 8px;
+    }
+
+    .price-old {
+      font-size: 22px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-now {
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .price-sub {
+      font-size: 13px;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    ul.check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    ul.check-list li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <div class="logo-mark">S</div> ShipGate
+      </div>
+      <div class="nav-links">
+        <a href="#checks">34 Checks</a>
+        <a href="#agents">Agent Skills</a>
+        <a href="#pricing">Pricing</a>
+        <!-- REPLACE href="#pricing" OR PASTE YOUR GUMROAD / CREEM CHECKOUT URL HERE -->
+        <a class="btn btn-primary btn-sm" href="https://zhaoshengchi.gumroad.com/l/shipgate">Get ShipGate — $9</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">⚡ Compatible with Claude Code · Cursor · Codex · Antigravity</div>
+      <h1>Stop shipping <span class="grad">leaked API keys</span> &amp; vibe-coded slop.</h1>
+      <p>
+        ShipGate is a zero-dependency local scanner + drop-in AI Agent Skill that catches exposed secrets,
+        unbounded LLM cost bombs, open CORS, and launch-day bugs in <strong>under 300ms</strong> — then hands your agent
+        a surgical auto-fix loop.
+      </p>
+      <div class="cta-group">
+        <!-- PASTE YOUR GUMROAD / CREEM CHECKOUT URL BELOW -->
+        <a class="btn btn-primary" href="https://zhaoshengchi.gumroad.com/l/shipgate">⚡ Download ShipGate Kit — $9</a>
+        <a class="btn btn-secondary" href="#checks">See all 34 checks</a>
+      </div>
+      <div class="trust-note">One-time payment · Instant ZIP download · 100% offline (zero code leaves your laptop)
+      </div>
+
+      <div class="terminal-compare">
+        <div class="term-card">
+          <div class="term-head">
+            <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot"
+                style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+            <span class="badge-bad">BEFORE · SCORE 24/100 (BLOCKED)</span>
+          </div>
+          <div class="term-body"><span class="c-cyn">$ node bin/shipgate.mjs ./my-ai-saas --html</span>
+            ⚡ ShipGate v1.0.0 — Pre-Launch Audit (17ms)
+            <span class="c-red">[CRITICAL]</span> SEC-008 Secret exposed via NEXT_PUBLIC_OPENAI_API_KEY
+            <span class="c-red">[CRITICAL]</span> SEC-002 Hardcoded Stripe Live Key (sk_live_51De••••211)
+            <span class="c-red">[CRITICAL]</span> SEC-009 Live .env file is NOT protected by .gitignore
+            <span class="c-amb">[HIGH ]</span> VUL-008 LLM API call missing max_tokens cost cap
+            <span class="c-amb">[HIGH ]</span> VUL-006 Wide-open CORS policy allows any origin
+            <span class="c-amb">[HIGH ]</span> SEO-001 Default boilerplate &lt;title&gt; ("Vite + React")
+            <span class="c-dim">+ 17 more findings · Auto-fix prompt copied!</span>
+          </div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-head">
+            <div class="dots"><span class="dot" style="background:#ef4444"></span><span class="dot"
+                style="background:#f59e0b"></span><span class="dot" style="background:#10b981"></span></div>
+            <span class="badge-good">AFTER /shipgate · SCORE 100/100</span>
+          </div>
+          <div class="term-body"><span class="c-cyn">$ node bin/shipgate.mjs ./my-ai-saas --ci --min-score 90</span>
+            ⚡ ShipGate v1.0.0 — Pre-Launch Audit (6ms)
+            ──────────────────────────────────────────────
+            Score: <span class="c-grn">100/100 (Grade A+) READY TO SHIP</span>
+            Summary: 0 Critical · 0 High · 0 Medium · 0 Low
+            ──────────────────────────────────────────────
+            <span class="c-grn">✓ Zero blockers detected across all 34 checks.</span>
+            <span class="c-grn">✓ Interactive HTML scorecard updated.</span>
+            <span class="c-dim">Exit code 0 — safe to deploy to production.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="checks">
+      <h2 class="sec-title">34 deterministic checks across 5 launch-critical pillars</h2>
+      <p class="sec-sub">LLMs skim your repo probabilistically and miss hidden leaks. ShipGate runs hard deterministic
+        probes first, then lets your AI agent fix every exact file &amp; line.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">🔐</div>
+          <h3>Secrets &amp; Client-Bundle Leaks</h3>
+          <p>Catches hardcoded OpenAI, Anthropic, Gemini, Stripe Live, AWS, GitHub, PEM keys, DB URIs, unignored
+            <code>.env</code> files, and browser-leaked <code>NEXT_PUBLIC_*</code> / <code>VITE_*</code> secrets.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛡️</div>
+          <h3>Security &amp; LLM Cost Bombs</h3>
+          <p>Flags unbounded LLM requests missing <code>max_tokens</code>, wide-open <code>cors()</code>, raw SQL
+            interpolation, XSS sinks, <code>eval()</code>, command injection, forgotten <code>SKIP_AUTH=true</code>
+            flags, and hardcoded <code>localhost</code> URLs.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🧹</div>
+          <h3>AI-Slop &amp; Code Hygiene</h3>
+          <p>Spots leftover <code>Lorem ipsum</code>, unfinished <code>TODO: implement</code> stubs, empty
+            <code>catch {}</code> blocks, <code>debugger;</code>, console spam, >650-line AI God files, and bloated
+            multi-MB assets.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🚀</div>
+          <h3>Repo &amp; Deploy Readiness</h3>
+          <p>Verifies <code>.gitignore</code> rules for <code>.env</code> &amp; <code>node_modules</code>,
+            <code>.env.example</code> completeness, non-boilerplate <code>README.md</code>, and <code>LICENSE</code>
+            presence.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📣</div>
+          <h3>Launch &amp; Social SEO Basics</h3>
+          <p>Catches embarrassing <code>Vite + React</code> / <code>Create Next App</code> page titles, missing meta
+            descriptions, missing Open Graph social share cards, favicons, and <code>robots.txt</code>.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📊</div>
+          <h3>Interactive HTML Scorecard</h3>
+          <p>Generates a clean offline HTML dashboard with secret-masked snippets, severity filters, and a
+            <strong>1-click Copy AI Auto-Fix Prompt</strong> button.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="agents">
+      <h2 class="sec-title">1-command install for your favorite coding agent</h2>
+      <p class="sec-sub">Works standalone in any terminal (Node 18+, zero <code>npm install</code>) or drops directly
+        into your AI coding workflow.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Claude Code &amp; Antigravity</h3>
+          <p>Includes native <code>SKILL.md</code> packages. Type <code>/shipgate</code> and watch your agent scan, fix
+            blockers surgically, and re-verify until Score ≥ 90.</p>
+        </div>
+        <div class="card">
+          <h3>Cursor &amp; Codex / Windsurf</h3>
+          <p>Includes <code>.cursor/rules/shipgate.mdc</code> and <code>AGENTS_SHIPGATE.md</code> plus a 1-command
+            installer script (<code>install-skill.mjs</code>).</p>
+        </div>
+        <div class="card">
+          <h3>GitHub Actions CI Gate</h3>
+          <p>Drop <code>shipgate-pr-gate.yml</code> into <code>.github/workflows/</code> to automatically block PRs that
+            leak secrets or drop below your score threshold.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="pricing">
+      <div class="pricing-card">
+        <div class="eyebrow" style="margin-bottom:8px;">LAUNCH SPECIAL · FIRST 100 BUILDERS</div>
+        <h2 style="margin:0;font-size:28px;">ShipGate Complete Kit v1.0</h2>
+        <div class="price-row">
+          <span class="price-old">$29</span>
+          <span class="price-now">$9</span>
+        </div>
+        <div class="price-sub">Pay once · Use on unlimited personal &amp; client repos</div>
+        <ul class="check-list">
+          <li>Zero-dependency <code>shipgate.mjs</code> CLI + Interactive HTML Scorecard</li>
+          <li>Native Skills for Claude Code, Cursor, Antigravity &amp; Codex</li>
+          <li>1-Command Skill Installer (<code>install-skill.mjs</code>)</li>
+          <li>Drop-in GitHub Actions PR Blocker Workflow</li>
+          <li>Vulnerable vs. Clean demo repos to verify in 2 seconds</li>
+          <li>Bonus: Printable 1-Page Launch-Day Checklist</li>
+        </ul>
+        <!-- PASTE YOUR GUMROAD / CREEM CHECKOUT URL BELOW -->
+        <a class="btn btn-primary" style="width:100%;padding:15px;" href="https://zhaoshengchi.gumroad.com/l/shipgate">⚡
+          Get Instant Access — $9</a>
+        <div class="trust-note" style="margin-top:12px;">Instant ZIP download · 100% local &amp; offline · No
+          subscriptions</div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="sec-title">Quick FAQ</h2>
+      <div class="faq-grid" style="margin-top:28px;">
+        <div class="card">
+          <h3>Does ShipGate upload my source code anywhere?</h3>
+          <p>Never. It has zero external dependencies and makes zero network requests. Everything runs locally on your
+            machine in milliseconds.</p>
+        </div>
+        <div class="card">
+          <h3>What languages &amp; stacks does it support?</h3>
+          <p>Works best on JS/TS, Next.js, React, Vite, Vue, Svelte, Astro, Node/Express, Python, and Go repos. Requires
+            only Node.js 18+ installed.</p>
+        </div>
+        <div class="card">
+          <h3>Why not just ask Claude / Cursor to review my code?</h3>
+          <p>LLMs miss files, forget to check <code>.gitignore</code> vs <code>.env</code>, and can't give you a
+            repeatable CI exit code. ShipGate gives your agent deterministic ground truth first.</p>
+        </div>
+        <div class="card">
+          <h3>Can I use it on client projects?</h3>
+          <p>Yes! Your commercial buyer license covers unlimited personal and client repositories you build or audit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 ShipGate · Built for indie hackers &amp; vibe coders.</div>
+      <div>Questions? Replace with your email: <code>zhaoshengchi5@gmail.com</code></div>
+    </footer>
+  </div>
+</body>
+
+</html>
